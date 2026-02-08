@@ -1,0 +1,245 @@
+.profile-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.profile-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.edit-form input,
+.edit-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  margin-right: 12px;
+}
+
+.edit-form .form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.edit-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Dark mode overrides */
+.dark-mode {
+  --bg: #0f172a;
+  --card-bg: #0b1220;
+  --text: #e6eef8;
+  --muted: #9aa7bd;
+}
+
+.dark-mode .profile-container {
+  background: var(--bg);
+}
+
+.dark-mode .profile-header,
+.dark-mode .stat-card,
+.dark-mode .donation-history {
+  background: var(--card-bg);
+  box-shadow: none;
+}
+
+.dark-mode .profile-info h1,
+.dark-mode .stat-content h3,
+.dark-mode .donation-date {
+  color: var(--text);
+}
+
+.dark-mode .profile-email,
+.dark-mode .stat-content p,
+.dark-mode .donation-method {
+  color: var(--muted);
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.profile-info h1 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+  color: #2d3748;
+}
+
+.profile-email {
+  color: #4a5568;
+  margin: 0 0 15px 0;
+  font-size: 16px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  font-size: 48px;
+}
+
+.stat-content h3 {
+  margin: 0 0 5px 0;
+  font-size: 28px;
+  color: #2d3748;
+}
+
+.stat-content p {
+  margin: 0;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.donation-history {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.donation-history h2 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #2d3748;
+  font-size: 24px;
+}
+
+.no-donations {
+  text-align: center;
+  padding: 60px 20px;
+  color: #4a5568;
+}
+
+.donations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.donation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: #f7fafc;
+  border-radius: 12px;
+  border-left: 4px solid #48bb78;
+  transition: all 0.3s ease;
+}
+
+.donation-item:hover {
+  background: #edf2f7;
+  transform: translateX(5px);
+}
+
+.donation-amount {
+  font-size: 24px;
+  font-weight: 700;
+  color: #48bb78;
+  min-width: 120px;
+}
+
+.donation-details {
+  flex: 1;
+  margin-left: 20px;
+}
+
+.donation-date {
+  margin: 0 0 5px 0;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.donation-method {
+  margin: 0;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.donation-status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-completed {
+  background: rgba(56, 161, 105, 0.1);
+  color: #38a169;
+}
+
+.status-pending {
+  background: rgba(237, 137, 54, 0.1);
+  color: #ed8936;
+}
+
+.status-failed {
+  background: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+}
+
+.btn-donate-link {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-donate-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(72, 187, 120, 0.3);
+}
+

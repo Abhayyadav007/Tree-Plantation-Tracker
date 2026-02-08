@@ -1,0 +1,198 @@
+@import './styles/design-system.css';
+
+/* Theme text color variable (default = dark text) */
+:root {
+  --text-color: var(--neutral-900);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--neutral-50);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--green-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Global dark mode overrides */
+body.dark-mode {
+  background-color: var(--neutral-900);
+  --text-color: var(--neutral-100);
+}
+
+/* Ensure primary text elements follow the --text-color in both themes */
+body, body h1, body h2, body h3, body h4, body h5, body h6,
+body p, body span, body a, body li, body label, body small, body strong,
+body input, body textarea, body select {
+  color: var(--text-color) !important;
+}
+
+body.dark-mode a { color: var(--accent-blue); }
+body.dark-mode .card { background: #0f1720; box-shadow: 0 6px 18px rgba(0,0,0,0.6); }
+body.dark-mode .btn-secondary { background: transparent; color: var(--light-green); border-color: rgba(255,255,255,0.06); }
+body.dark-mode .btn-primary { box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+body.dark-mode .navbar, body.dark-mode footer { background: #071421; color: var(--neutral-100); }
+body.dark-mode input, body.dark-mode textarea { background: #08141a; color: var(--neutral-100); border: 1px solid rgba(255,255,255,0.06); }
+body.dark-mode .profile-avatar { background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(16,185,129,0.12)); color: var(--neutral-50); }
+
+/* Wider dark-mode coverage for components that use hard-coded whites */
+body.dark-mode .card,
+body.dark-mode .profile-container,
+body.dark-mode .profile-header,
+body.dark-mode .profile-info,
+body.dark-mode .donation-history,
+body.dark-mode .donations-list,
+body.dark-mode .donation-item,
+body.dark-mode .stat-card,
+body.dark-mode .no-donations,
+body.dark-mode .btn-donate-link,
+body.dark-mode .btn-secondary,
+body.dark-mode .upipayment-card,
+body.dark-mode .upi-qr,
+body.dark-mode .home-map,
+body.dark-mode .map-container,
+body.dark-mode .page-section,
+body.dark-mode .blog-article,
+body.dark-mode .about-section {
+  --card-bg: #07121a;
+  background: var(--card-bg) !important;
+  color: var(--neutral-100) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+
+/* Specific overrides for elements with lighter backgrounds */
+body.dark-mode .btn-secondary { background: transparent !important; color: var(--light-green-50) !important; border-color: rgba(255,255,255,0.06) !important; }
+body.dark-mode .btn-donate-link { background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(16,185,129,0.12)) !important; color: var(--neutral-100) !important; }
+body.dark-mode .profile-email, body.dark-mode .donation-method, body.dark-mode .donation-date { color: var(--neutral-300) !important; }
+
+/* Ensure inputs/textarea and cards are readable */
+body.dark-mode input, body.dark-mode textarea, body.dark-mode select { background: #071218 !important; color: var(--neutral-100) !important; border: 1px solid rgba(255,255,255,0.06) !important; }
+
+/* UPI & donate components */
+body.dark-mode .upi-payment-container,
+body.dark-mode .upi-id-section,
+body.dark-mode .upi-id-display,
+body.dark-mode .qr-code-wrapper,
+body.dark-mode .qr-code-section,
+body.dark-mode .payment-instructions,
+body.dark-mode .payment-security-note,
+body.dark-mode .btn-toggle-qr {
+  background: #07121a !important;
+  color: var(--neutral-100) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+
+/* About / Blog / Donate pages */
+body.dark-mode .about-section,
+body.dark-mode .about-hero,
+body.dark-mode .blog-article,
+body.dark-mode .donate-container,
+body.dark-mode .donate-card {
+  background: #07121a !important;
+  color: var(--neutral-100) !important;
+}
+
+/* Generic containers that used light greys */
+body.dark-mode .panel,
+body.dark-mode .section,
+body.dark-mode .container-inner,
+body.dark-mode .card-grid {
+  background: #07121a !important;
+  color: var(--neutral-100) !important;
+}
+
+/* Force images / QR backgrounds to remain visible */
+body.dark-mode img, body.dark-mode .qr-code-image { background: transparent !important; }
+
+/* Home page specific overrides */
+body.dark-mode .home-container { background: #07121a !important; color: var(--neutral-100) !important; }
+body.dark-mode .hero-section { background: linear-gradient(135deg, rgba(7,18,26,0.6) 0%, rgba(7,18,26,0.8) 100%) !important; }
+body.dark-mode .hero-text, body.dark-mode .hero-description, body.dark-mode .hero-title { color: var(--neutral-100) !important; }
+body.dark-mode .text-green { color: var(--light-green) !important; }
+body.dark-mode .metrics-section { background: #07121a !important; }
+body.dark-mode .metric-card { background: #091821 !important; color: var(--neutral-100) !important; border: 1px solid rgba(255,255,255,0.03) !important; }
+body.dark-mode .metric-value { color: var(--light-green) !important; }
+body.dark-mode .map-section, body.dark-mode .map-wrapper { background: #07121a !important; border-color: rgba(255,255,255,0.03) !important; }
+body.dark-mode .home-map { background: transparent !important; }
+body.dark-mode .feature-card { background: #07121a !important; color: var(--neutral-100) !important; box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important; }
+body.dark-mode .feature-title, body.dark-mode .feature-description { color: var(--neutral-100) !important; }
+body.dark-mode .features-section { background: #07121a !important; }
+body.dark-mode .cta-section { background: linear-gradient(135deg, rgba(8,66,48,0.9) 0%, rgba(7,40,35,0.95) 100%) !important; }
+body.dark-mode .cta-title, body.dark-mode .cta-description { color: var(--neutral-100) !important; }
+
+/* Contact page */
+body.dark-mode .contact-container,
+body.dark-mode .contact-hero,
+body.dark-mode .contact-content,
+body.dark-mode .contact-info,
+body.dark-mode .info-card,
+body.dark-mode .contact-form-container,
+body.dark-mode .contact-form .form-group,
+body.dark-mode .success-message {
+  background: #07121a !important;
+  color: var(--neutral-100) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+body.dark-mode .contact-hero p { color: var(--neutral-300) !important; }
+body.dark-mode .info-card p, body.dark-mode .contact-form label { color: var(--neutral-300) !important; }
+body.dark-mode .contact-form input, body.dark-mode .contact-form textarea { background: #071218 !important; color: var(--neutral-100) !important; border: 1px solid rgba(255,255,255,0.06) !important; }
+
+/* Blog page */
+body.dark-mode .blog-container,
+body.dark-mode .blog-header,
+body.dark-mode .blog-content,
+body.dark-mode .blog-post,
+body.dark-mode .blog-post-content,
+body.dark-mode .blog-post-header {
+  background: #07121a !important;
+  color: var(--neutral-100) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+body.dark-mode .blog-header h1, body.dark-mode .blog-post-header h2 { color: var(--light-green) !important; }
+body.dark-mode .blog-header p, body.dark-mode .blog-excerpt, body.dark-mode .blog-date { color: var(--neutral-300) !important; }
+
+/* Dashboard pages */
+body.dark-mode .dashboard-container { background: #07121a !important; color: var(--neutral-100) !important; }
+body.dark-mode .dashboard-header { background: linear-gradient(135deg, rgba(8,90,63,0.9) 0%, rgba(6,64,53,0.95) 100%) !important; }
+body.dark-mode .header-actions span, body.dark-mode .community-type-badge { background: rgba(255,255,255,0.06) !important; color: var(--neutral-100) !important; }
+body.dark-mode .profile-icon { background: rgba(255,255,255,0.06) !important; color: var(--neutral-100) !important; border-color: rgba(255,255,255,0.06) !important; }
+body.dark-mode .filters-section,
+body.dark-mode .event-card,
+body.dark-mode .event-form-card,
+body.dark-mode .map-wrapper,
+body.dark-mode .map-container,
+body.dark-mode .events-section,
+body.dark-mode .form-group,
+body.dark-mode .filter-group input,
+body.dark-mode .filter-group select {
+  background: #07121a !important;
+  color: var(--neutral-100) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+body.dark-mode .event-card h3 { color: var(--neutral-100) !important; }
+body.dark-mode .event-description, body.dark-mode .event-detail-item, body.dark-mode .event-detail-item strong { color: var(--neutral-300) !important; }
+body.dark-mode .event-card-image { background: linear-gradient(135deg, rgba(8,90,63,0.3) 0%, rgba(8,90,63,0.5) 100%) !important; }
+

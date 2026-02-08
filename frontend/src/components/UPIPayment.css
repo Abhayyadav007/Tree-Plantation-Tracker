@@ -1,0 +1,215 @@
+.upi-payment-container {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+  border: 2px solid var(--green-300);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin: var(--space-6) 0;
+  animation: slideUp 0.6s ease-out;
+}
+
+.upi-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.upi-header h3 {
+  margin: 0 0 var(--space-2) 0;
+  color: var(--neutral-900);
+  font-size: var(--text-xl);
+}
+
+.upi-subtitle {
+  margin: 0;
+  color: var(--neutral-600);
+  font-size: var(--text-sm);
+}
+
+.btn-upi-pay {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(135deg, var(--green-500) 0%, var(--green-600) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-6);
+}
+
+.btn-upi-pay:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--green-600) 0%, var(--green-700) 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  animation: glow 2s ease-in-out infinite;
+}
+
+.upi-icon {
+  font-size: var(--text-2xl);
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.upi-id-section {
+  background: white;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-6);
+}
+
+.upi-id-section label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: var(--space-2);
+}
+
+.upi-id-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--neutral-50);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neutral-200);
+}
+
+.upi-id-display code {
+  flex: 1;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--neutral-900);
+  word-break: break-all;
+}
+
+.btn-copy-upi {
+  padding: var(--space-2) var(--space-4);
+  background: var(--green-100);
+  color: var(--green-700);
+  border: 1px solid var(--green-300);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+
+.btn-copy-upi:hover {
+  background: var(--green-200);
+  border-color: var(--green-400);
+}
+
+.qr-code-section {
+  margin-bottom: var(--space-6);
+}
+
+.btn-toggle-qr {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: white;
+  color: var(--green-700);
+  border: 2px solid var(--green-300);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.btn-toggle-qr:hover {
+  background: var(--green-50);
+  border-color: var(--green-400);
+}
+
+.qr-code-wrapper {
+  margin-top: var(--space-4);
+  background: white;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid var(--neutral-200);
+  animation: scaleIn 0.4s ease-out;
+}
+
+.qr-instruction {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  color: var(--neutral-600);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.qr-code-image {
+  max-width: 300px;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  animation: rotateIn 0.5s ease-out;
+}
+
+.payment-instructions {
+  background: white;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--green-500);
+}
+
+.payment-instructions h4 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  color: var(--neutral-900);
+  font-size: var(--text-base);
+}
+
+.payment-instructions ol {
+  margin: 0;
+  padding-left: var(--space-6);
+  color: var(--neutral-700);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.payment-instructions li {
+  margin-bottom: var(--space-2);
+}
+
+.payment-security-note {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+  border-left: 4px solid var(--green-500);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-4);
+}
+
+.payment-security-note p {
+  margin: 0;
+  color: var(--neutral-700);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .upi-payment-container {
+    padding: var(--space-4);
+  }
+
+  .qr-code-image {
+    max-width: 250px;
+  }
+
+  .upi-id-display {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-copy-upi {
+    width: 100%;
+  }
+}
